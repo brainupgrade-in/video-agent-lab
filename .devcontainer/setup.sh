@@ -22,7 +22,15 @@ retry sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
 echo "== 2/5 uv and the Python packages"
 # Install into /usr/local/bin so uv is on PATH for every terminal and for OpenCode.
 retry bash -c 'curl -LsSf https://astral.sh/uv/install.sh | sudo env UV_INSTALL_DIR=/usr/local/bin INSTALLER_NO_MODIFY_PATH=1 sh'
-retry uv sync --all-groups
+if curl -s -o /dev/null -m 15 https://pypi.org/simple/pip/; then
+  retry uv sync --all-groups
+else
+  # Some codespace regions (seen in India, Dec 2026) cannot reach PyPI's servers.
+  # Install the same package versions from a PyPI mirror, then put uv.lock back as it was.
+  echo "   PyPI is not reachable from here. Using the Aliyun PyPI mirror instead."
+  retry uv sync --all-groups --default-index https://mirrors.aliyun.com/pypi/simple/
+  git checkout -- uv.lock
+fi
 
 echo "== 3/5 Whisper speech-to-text model (used in Lab 2.3)"
 retry uv run python -c "from faster_whisper import WhisperModel; WhisperModel('base', device='cpu', compute_type='int8')"
