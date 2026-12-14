@@ -57,6 +57,20 @@ def _ffmpeg(*args: str) -> None:
         raise RuntimeError("ffmpeg failed: " + result.stderr.strip()[-500:])
 
 
+def load_audio_16k(path: Path):
+    """Helper for Lab 2.3, not a tool: the sound of a video as 16 kHz mono
+    samples, the format the Whisper speech-to-text model expects.
+    Use it like this: model.transcribe(load_audio_16k(p))"""
+    import numpy as np
+
+    raw = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(path),
+         "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+        capture_output=True, check=True,
+    ).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+
+
 # ---------- the tools ----------
 
 @mcp.tool()
