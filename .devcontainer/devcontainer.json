@@ -4,6 +4,12 @@
   "name": "Video Agent lab",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "onCreateCommand": "bash .devcontainer/setup.sh",
+  // Do not open the editor until setup has finished, so no one starts before the tools exist.
+  "waitFor": "onCreateCommand",
+  // uv and opencode live here; put them on PATH for every terminal and for OpenCode's tool server.
+  "remoteEnv": {
+    "PATH": "/home/vscode/.local/bin:/home/vscode/.opencode/bin:${containerEnv:PATH}"
+  },
   "customizations": {
     "codespaces": { "openFiles": ["README.md"] },
     "vscode": { "extensions": ["ms-python.python"] }
