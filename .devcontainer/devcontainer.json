@@ -1,0 +1,11 @@
+{
+  // Everything a participant needs is installed here, before they open the codespace.
+  // With a Codespaces prebuild configured on the repo, the codespace starts ready in about a minute.
+  "name": "Video Agent lab",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "onCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": { "extensions": ["ms-python.python"] }
+  }
+}

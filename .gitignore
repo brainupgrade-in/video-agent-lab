@@ -1,0 +1,6 @@
+.venv/
+output/
+input/*
+!input/.gitkeep
+__pycache__/
+.pytest_cache/
